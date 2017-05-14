@@ -134,7 +134,7 @@ users.go           user login, logout, and login check
 
 ### CRUD Handlers
 
-Each of the main datatypes have some subset of the CRUD operation handlers, as defined below. All handlers should return HTTP-compliant [response status codes](https://tools.ietf.org/html/rfc7231#section-6), and further descriptions are availablb 
+Each of the main datatypes have some subset of the CRUD operation handlers, as defined below. All handlers should return HTTP-compliant [response status codes](https://tools.ietf.org/html/rfc7231#section-6), and further descriptions are available. 
 
 - `ReadDatatypes`: read multiple of the datatype, potentially filtered by query parameters
 - `ReadDatatype`: read a single of the datatype
