@@ -111,28 +111,3 @@ stored exceeds a certain threshold, and can restrict photo uploads from there. W
 We expose a simple [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) API for our frontend to consume. Importantly, our frontend and backend servers are separate--the frontend server simply sends bundled frontend code, while the backend server simply serves an API. This allows us to use CAS, which is whitelisted for `*.herokuapp.com`, without exposing an ugly Heroku subdomain as our site URL, and simplifies our backend.
 
 This, however, means that we need to enable [cross origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), a technology used to work around the [same origin policy](https://en.wikipedia.org/wiki/Same-origin_policy). The URL for the server and client to communicate with one another are encoded in environment variables in their Heroku configurations, so that the client knows where to send its requests, and the server knows what client origins to expect.
-
-## Frontend Architecture
-
-Our frontend is written using [React](https://facebook.github.io/react/) and [Redux](http://redux.js.org/) architectures primarily, with the [Material UI](material-ui.com) component library and various other supporting libraries--like our backend, we favored composition of the pieces we need over a monolithic solution. For dispatch, we made heavy use of the [thunks](https://github.com/gaearon/redux-thunk), which is a middleware for Redux that allows for easier asynchronous state updates. Since frontend development for React's ecosystem is extremely well-documented, we tried as much as possible to adhere to convention so that new developers can rely on the established community documentation and support systems for React+Redux as well as the documenation we provide. 
-
-```
-config          configuration, provided by create-react-app
-public          static files that do not to be processed by Babel
-scripts         useful development utilities, called through yarn
-src             application source code
-src/actions     action creators, per http://redux.js.org/docs/basics/Actions.html#action-creators
-src/components  dumb components, per https://goo.gl/xDiV6C
-src/containers  smart containers, per https://goo.gl/xDiV6C
-src/helpers     useful helper functions
-src/middleware  redux middleware, per http://redux.js.org/docs/advanced/Middleware.html
-src/reducers    redux reducers, per http://redux.js.org/docs/basics/Reducers.html
-```
-
-### Containers
-
-In general, a container represents a "page" in our application, such as the listings view or the watched searches view. These are meant to be the primary holders of the state, and then pass that state as props through their child components. 
-
-### Components
-
-Components are reusable UI elements, such as a card for displaying a listing's information. These are meant to be "dumb" -- making minimal direct use of the state, instead receiving the data they are meant to display via props passed by their parent containers.
