@@ -113,13 +113,27 @@ Photos
 
 ### CRUD Handlers
 
-Each of the main datatypes have some subset of the CRUD operation handlers, as defined below. All handlers should return HTTP-compliant [response status codes](https://tools.ietf.org/html/rfc7231#section-6).
+Each of the main datatypes have some subset of the CRUD operation handlers, as defined below. All handlers should return HTTP-compliant [response status codes](https://tools.ietf.org/html/rfc7231#section-6), and further descriptions are availablb 
 
 - `ReadDatatypes`: read multiple of the datatype, potentially filtered by query parameters
 - `ReadDatatype`: read a single of the datatype
 - `CreateDatatype`: create one of the datatype, and return the created data
 - `UpdateDatatype`: updates the specified datum
 - `DeleteDatatype`: deletes the specified datum
+
+### Custom Handlers
+
+We try to avoid custom handlers and push for resourceful routing whenever possible to reduce the number of design decisions we need to make. Here are important custom handlers that handle key functionality:
+
+- `CreatePhoto` in `photos.go`: receives a photo, resizes it to be within 900px by 900px, uploads to S3, and returns the URL of the uploaded photo. Note that it stores the user that uploaded the photo in the object name in S3, for accountability reasons.
+- `ContactListing` and `ContactSeek` in `emails.go`: sends a contact email to the owner of a listing or seek, and notifies the user of this notification. The template is set using Sendgrid transactional templates.
+- `GetCurrentUser` in `users.go`: returns with the profile of the current user. Creates the user if they do not yet exist. (This is secure because we are using CAS as our source of truth, not the user.)
+- `RedirectUser` in `users.go`: does one of two things:
+    - If logged in, redirects back to the given redirect URL (sanitizing for validity and correct host origin).
+    - Otherwise, redirects to CAS login with the proper parameters.
+- `LogoutUser` in `users.go`: does one of two things:
+    - If logged out, redirects to the root of the page.
+    - Otherwise, redirects to CAS logout with the proper parameters.
 
 ### Middleware
 
