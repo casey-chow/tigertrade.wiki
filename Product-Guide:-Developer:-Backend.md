@@ -64,3 +64,14 @@ All middleware is defined in `server/main.go`. Below is a brief summary of what 
 ### Search Alerting
 
 After any user creates or updates a listing, we dispatch a goroutine to check whether the listing matches any watches. (This is performant because goroutines are non-blocking, so this check happens asynchronously, and allows us to spend more time on checking without slowing down the user.) The code that does this is available in `server/models/savedsearches.go` in the `checkNewListing` function. Essentially, we check by writing a SQL query that is the inverse of what we used to write the query in the first place--so if the user, for example, searches for a minimum expiration date, we query for watches whose maximum expiration dates are _less_ than the listing's. For every match, we send an email to the owner of the saved search alerting of the match.
+
+### Semantic Indexing
+
+Like for search alerting, we dispatch a goroutine on listing and seek creation (we'll call them "posts" from now on as a general term) and update to index the post's keywords. This process is found in `server/models/search.go`, with `indexListing` as the entrypoint.
+
+1. Get the post title and description, and concatenate them (we'll call this, as an egregious abuse of NLP terminology, the "corpus")
+2. Split the corpus into a set of words and drop all [stop words](https://en.wikipedia.org/wiki/Stop_words)
+3. For each word, add the word's synonyms from Princeton's [WordNet](https://wordnet.princeton.edu/) database (this database is stored in memory, from a forked version of a Go package called [wnram](https://godoc.org/github.com/casey-chow/wnram))
+4. Deduplicate the words, and add them to the listing's `keywords` field
+
+When searching, semantic matches are very simple--we simply add a query that checks whether the set search terms in the query and the keywords in the site intersect at all. This is about a 10ms operation in practice.
