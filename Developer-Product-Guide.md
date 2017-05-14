@@ -70,12 +70,48 @@ We found in practice that one of the most effective ways of reducing code writte
 
 **[SendGrid](sendgrid.com)**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
 
-## Project Architecture
+## Repository Architecture
 
 The overall project is architected with the following folder structure:
+
+```
+client/src/         client application code
+server/             server code
+hooks/              useful development hooks, installed using make dev
+node_modules/       Javascript dependencies
+vendor/             Go dependencies
+```
+
+We found that we are able to keep both client and server in the same repository, and thus sync any changes to them in revision control, by deploying to Heroku with different configurations for frontend and backend servers--essentially, the frontend server will ignore backend code and vice versa, allowing both of them to play together nicely. 
+
+## Frontend-Backend Communication
 
 
 
 Emails
 Photos
 CRUD
+
+## Security
+
+We aim for Security by Simplicity--that is, taking simple approaches to
+development that make it as obvious as possible whether we have security
+issues.
+
+**Cross-Site Scripting**: Since React doesn't actually parse HTML, our site
+is inherently XSS-resistant as long as everything we do is rendered using
+React (which we believe it is).
+
+**Cross-Site Request Forgery**: We prevent CSRF attacks using the [Origin and
+referrer headers][owasp], which is the simplest valid way to do so with a
+RESTful API.
+
+[owasp]: https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet#Verifying_Same_Origin_with_Standard_Headers
+
+**SQL Injection**: We prevent SQL injection by using [prepared statements][pdo] in
+our SQL.
+
+[pdo]: https://en.wikipedia.org/wiki/Prepared_statement
+
+**Resource Overload**: Since Go is an inherently fast language, and Cloudflare offers DoS protection, attempting to perform any abuse of our site to take it down would likely fail. Further, users can only add content once authenticated and their identities on the site are linked with real identities, disincentivizing such attacks. Finally, rather than trying to secure the system against abusive use for images, we decided to set up our storage to log who uploads what image and delete images after a year. We have notifications set up if the amount
+stored exceeds a certain threshold, and can restrict photo uploads from there. We also reduce photo usage by resizing and compressing all photos. Additionally, we validate the filetypes of the uploaded images by magic number rather than by extension, and modify the images before storing them, so sending poisoned photos would be very difficult.
