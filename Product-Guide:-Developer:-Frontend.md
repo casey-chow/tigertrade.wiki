@@ -38,7 +38,7 @@ Because every state update passes through the reducers, we are able to pass ever
 
 ## View Hierarchy
 
-The entry point of our app is `public/index.html`. The `div` with `id="root"` serves as the container into which the `src/containers/Root.js` is rendered. 
+The entry point of our app is `public/index.html`, which is what is loaded when accessing the endpoint of the frontend dev server. The `div` with `id="root"` serves as the container into which the `src/containers/Root.js` is rendered.
 
 The `Root` container does not directly handle any display elements; it applies the Material-UI theme, renders `src/containers/App.js`, and connects `App` to the Redux store. 
 
