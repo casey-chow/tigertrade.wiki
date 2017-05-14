@@ -175,6 +175,11 @@ All middleware is defined in `server/main.go`. Below is a brief summary of what 
 - `corsMiddleware`: sends CORS headers as appropriate
 - `csrfMiddleware`: blocks potential cross-site request forgery, as outlined below in "Security"
 
+### Search Alerting
+
+After any user creates or updates a listing, we dispatch a goroutine to check
+
+
 ## Frontend Architecture
 
 Our frontend is written using [React](https://facebook.github.io/react/) and [Redux](http://redux.js.org/) architectures primarily, with the [Material UI](material-ui.com) component library and various other supporting libraries--like our backend, we favored composition of the pieces we need over a monolithic solution. For dispatch, we made heavy use of the [thunks](https://github.com/gaearon/redux-thunk), which is a middleware for Redux that allows for easier asynchronous state updates. Since frontend development for React's ecosystem is extremely well-documented, we tried as much as possible to adhere to convention so that new developers can rely on the established community documentation and support systems for React+Redux as well as the documenation we provide. 
