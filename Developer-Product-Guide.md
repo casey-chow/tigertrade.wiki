@@ -71,6 +71,12 @@ We found in practice that one of the most effective ways of reducing code writte
 
 **[SendGrid](sendgrid.com)**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
 
+## Database Architecture
+
+Our database consists of the following tables:
+
+TK PERRY
+
 ## Repository Architecture
 
 The project repository itself is architected with the following folder structure:
