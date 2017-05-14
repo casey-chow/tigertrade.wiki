@@ -2,6 +2,28 @@
 
 TigerTrade is implemented as a single page application with you standard frontend and backend connection.
 
+# Developer Installation
+
+We assume that you have installed and configured [Go](golang.org) with a `GOPATH`, and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our time exclusively used those operating systems.) Then to install, run:
+
+```sh
+$ go get github.com/casey-chow/tigertrade          # this downloads the code into the correct directory
+$ cd $GOPATH/src/github.com/casey-chow/tigertrade
+$ make dev                                         # this prepares a development environment
+$ make install
+```
+
+From here, make sure that you have a proper `.env` file, either by copying and configuring `.env.example` or by adding one given to you. Then, in one terminal, run:
+```sh
+$ make serve                                       # this starts an auto-reloading development api server
+```
+and in another terminal, run:
+```sh
+$ make serve-client                                # this starts an auto-reloading frontend server
+```
+
+From there, your browser should automatically open the main page for development.
+
 ## Cloud and Service Architecture
 
 **Heroku**: This is used to actually host the application (both the frontend and the backend). Our Heroku configuration is set up with a staging and production app for both our staging and production servers (the staging server, with dummy data, is available at [https://stage.tigertra.de][]. Per industry practice, secret information used is stored as environment variables in the platform. Heroku also provides us with managed Postgres databases, of which we have one for staging, and one for production.
@@ -18,5 +40,3 @@ TigerTrade is implemented as a single page application with you standard fronten
 Emails
 Photos
 CRUD
-
-## Building and Deploying
