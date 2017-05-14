@@ -41,3 +41,12 @@ Because every state update passes through the reducers, we are able to pass ever
 The entry point of our app is `public/index.html`. The `div` with `id="root"` serves as the container into which the `src/containers/Root.js` is rendered. 
 
 The `Root` container does not directly handle any display elements; it applies the Material-UI theme, renders `src/containers/App.js`, and connects `App` to the Redux store. 
+
+The `App` container handles routing, rendering any of the following containers depending on the current URL route:
+```
+src/containers/Listing.js
+src/containers/Listings.js
+src/containers/Seek.js
+src/containers/Seeks.js
+src/containers/Watches.js
+```
