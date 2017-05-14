@@ -1,0 +1,25 @@
+
+## Frontend Architecture
+
+Our frontend is written using [React](https://facebook.github.io/react/) and [Redux](http://redux.js.org/) architectures primarily, with the [Material UI](material-ui.com) component library and various other supporting libraries--like our backend, we favored composition of the pieces we need over a monolithic solution. For dispatch, we made heavy use of the [thunks](https://github.com/gaearon/redux-thunk), which is a middleware for Redux that allows for easier asynchronous state updates. Since frontend development for React's ecosystem is extremely well-documented, we tried as much as possible to adhere to convention so that new developers can rely on the established community documentation and support systems for React+Redux as well as the documenation we provide. 
+
+```
+config          configuration, provided by create-react-app
+public          static files that do not to be processed by Babel
+scripts         useful development utilities, called through yarn
+src             application source code
+src/actions     action creators, per http://redux.js.org/docs/basics/Actions.html#action-creators
+src/components  dumb components, per https://goo.gl/xDiV6C
+src/containers  smart containers, per https://goo.gl/xDiV6C
+src/helpers     useful helper functions
+src/middleware  redux middleware, per http://redux.js.org/docs/advanced/Middleware.html
+src/reducers    redux reducers, per http://redux.js.org/docs/basics/Reducers.html
+```
+
+### Containers
+
+In general, a container represents a "page" in our application, such as the listings view or the watched searches view. These are meant to be the primary holders of the state, and then pass that state as props through their child components. 
+
+### Components
+
+Components are reusable UI elements, such as a card for displaying a listing's information. These are meant to be "dumb" -- making minimal direct use of the state, instead receiving the data they are meant to display via props passed by their parent containers.
