@@ -15,11 +15,11 @@ $ make install
 
 From here, make sure that you have a proper `.env` file, either by copying and configuring `.env.example` or by adding one given to you. Then, in one terminal, run:
 ```sh
-$ make serve                                       # this starts an auto-reloading development api server
+$ make serve                 # this starts an auto-reloading development api server
 ```
 and in another terminal, run:
 ```sh
-$ make serve-client                                # this starts an auto-reloading frontend server
+$ make serve-client          # this starts an auto-reloading frontend server
 ```
 
 From there, your browser should automatically open the main page for development.
@@ -71,7 +71,7 @@ We found in practice that one of the most effective ways of reducing code writte
 
 **[SendGrid](sendgrid.com)**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
 
-## Repository Architecture
+## Overall Architecture
 
 The overall project is architected with the following folder structure:
 
@@ -84,6 +84,30 @@ vendor/             Go dependencies
 ```
 
 We found that we are able to keep both client and server in the same repository, and thus sync any changes to them in revision control, by deploying to Heroku with different configurations for frontend and backend servers--essentially, the frontend server will ignore backend code and vice versa, allowing both of them to play together nicely. 
+
+## Security
+
+We aim for Security by Simplicity--that is, taking simple approaches to
+development that make it as obvious as possible whether we have security
+issues.
+
+**Cross-Site Scripting**: Since React doesn't actually parse HTML, our site
+is inherently XSS-resistant as long as everything we do is rendered using
+React (which we believe it is).
+
+**Cross-Site Request Forgery**: We prevent CSRF attacks using the [Origin and
+referrer headers][owasp], which is the simplest valid way to do so with a
+RESTful API.
+
+[owasp]: https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet#Verifying_Same_Origin_with_Standard_Headers
+
+**SQL Injection**: We prevent SQL injection by using [prepared statements][pdo] in
+our SQL.
+
+[pdo]: https://en.wikipedia.org/wiki/Prepared_statement
+
+**Resource Overload**: Since Go is an inherently fast language, and Cloudflare offers DoS protection, attempting to perform any abuse of our site to take it down would likely fail. Further, users can only add content once authenticated and their identities on the site are linked with real identities, disincentivizing such attacks. Finally, rather than trying to secure the system against abusive use for images, we decided to set up our storage to log who uploads what image and delete images after a year. We have notifications set up if the amount
+stored exceeds a certain threshold, and can restrict photo uploads from there. We also reduce photo usage by resizing and compressing all photos. Additionally, we validate the filetypes of the uploaded images by magic number rather than by extension, and modify the images before storing them, so sending poisoned photos would be very difficult.
 
 ## Frontend-Backend Communication
 
@@ -107,9 +131,6 @@ savedsearches.go   CRUD operations for watched searches
 seeks.go           CRUD operations for seeks
 users.go           user login, logout, and login check
 ```
-
-Emails
-Photos
 
 ### CRUD Handlers
 
@@ -145,26 +166,19 @@ All middleware is defined in `server/main.go`. Below is a brief summary of what 
 - `corsMiddleware`: sends CORS headers as appropriate
 - `csrfMiddleware`: blocks potential cross-site request forgery, as outlined below in "Security"
 
-## Security
+## Frontend Architecture
 
-We aim for Security by Simplicity--that is, taking simple approaches to
-development that make it as obvious as possible whether we have security
-issues.
+Our frontend is written using [React](https://facebook.github.io/react/) and [Redux](http://redux.js.org/) architectures primarily, with the [Material UI](material-ui.com) component library and various other supporting libraries--like our backend, we favored composition of the pieces we need over a monolithic solution. For dispatch, we made heavy use of the [thunks](https://github.com/gaearon/redux-thunk), which is a middleware for Redux that allows for easier asynchronous state updates. Since frontend development for React's ecosystem is extremely well-documented, we tried as much as possible to adhere to convention so that new developers can rely on the established community documentation and support systems for React+Redux as well as the documenation we provide. 
 
-**Cross-Site Scripting**: Since React doesn't actually parse HTML, our site
-is inherently XSS-resistant as long as everything we do is rendered using
-React (which we believe it is).
-
-**Cross-Site Request Forgery**: We prevent CSRF attacks using the [Origin and
-referrer headers][owasp], which is the simplest valid way to do so with a
-RESTful API.
-
-[owasp]: https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet#Verifying_Same_Origin_with_Standard_Headers
-
-**SQL Injection**: We prevent SQL injection by using [prepared statements][pdo] in
-our SQL.
-
-[pdo]: https://en.wikipedia.org/wiki/Prepared_statement
-
-**Resource Overload**: Since Go is an inherently fast language, and Cloudflare offers DoS protection, attempting to perform any abuse of our site to take it down would likely fail. Further, users can only add content once authenticated and their identities on the site are linked with real identities, disincentivizing such attacks. Finally, rather than trying to secure the system against abusive use for images, we decided to set up our storage to log who uploads what image and delete images after a year. We have notifications set up if the amount
-stored exceeds a certain threshold, and can restrict photo uploads from there. We also reduce photo usage by resizing and compressing all photos. Additionally, we validate the filetypes of the uploaded images by magic number rather than by extension, and modify the images before storing them, so sending poisoned photos would be very difficult.
+```
+config          configuration, provided by create-react-app
+public          static files that do not to be processed by Babel
+scripts         useful development utilities, called through yarn
+src             application source code
+src/actions     action creators, per http://redux.js.org/docs/basics/Actions.html#action-creators
+src/components  dumb components, per https://goo.gl/xDiV6C
+src/containers  smart containers, per https://goo.gl/xDiV6C
+src/helpers     useful helper functions
+src/middleware  redux middleware, per http://redux.js.org/docs/advanced/Middleware.html
+src/reducers    redux reducers, per http://redux.js.org/docs/basics/Reducers.html
+```
