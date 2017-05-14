@@ -182,3 +182,7 @@ src/helpers     useful helper functions
 src/middleware  redux middleware, per http://redux.js.org/docs/advanced/Middleware.html
 src/reducers    redux reducers, per http://redux.js.org/docs/basics/Reducers.html
 ```
+
+### Containers
+
+In general, a container represents a "page" in our application, such as the listings view or the watched searches view. These are meant to be the primary holders of the state, and then pass that state as props through their child components. 
