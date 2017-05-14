@@ -4,7 +4,7 @@ TigerTrade is implemented as a single page application with you standard fronten
 
 # Developer Installation
 
-We assume that you have installed and configured [Go](golang.org) with a `GOPATH`, and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our time exclusively used those operating systems.) Then to install, run:
+We assume that you have installed and configured [Go](golang.org) and [NPM](https://www.npmjs.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our time exclusively used those operating systems.) Then to install, run:
 
 ```sh
 $ go get github.com/casey-chow/tigertrade          # this downloads the code into the correct directory
@@ -23,6 +23,36 @@ $ make serve-client                                # this starts an auto-reloadi
 ```
 
 From there, your browser should automatically open the main page for development.
+
+## Useful Utilities
+
+The following commands can be run from the project root, and should prove useful to a developer:
+
+**Server**
+
+```
+make install                    Install all dependencies
+make build                      Builds the server
+make serve                      Runs a hot-reloading server for development
+make test                       Runs the test suite once
+make test-watch                 Runs a pretty testing server for the API code
+```
+
+**Client**
+```
+yarn start                      Runs an auto-reloading dev server for the frontend
+yarn build                      Builds and bundles the client code
+yarn test                       Runs the test suite for the client
+```
+
+**Both**
+```
+make dev                        Creates a development environment
+make clean                      Removes all temporary files
+make purge                      Uninstalls all dependencies, removes temp files
+```
+
+# Architecture
 
 ## Cloud and Service Architecture
 
