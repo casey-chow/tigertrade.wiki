@@ -59,7 +59,7 @@ make purge         Uninstalls all dependencies, removes temp files
 
 We found in practice that one of the most effective ways of reducing code written and app configuration is to smartly employ external hosted services.
 
-**[Heroku](http://heroku.com/)**: This is used to actually host the application (both the frontend and the backend). Our Heroku configuration is set up with a staging and production app for both our staging and production servers (the staging server, with dummy data, is available at [https://stage.tigertra.de][]. Per industry practice, secret information used is stored as environment variables in the platform. Heroku also provides us with managed Postgres databases, of which we have one for staging, and one for production.
+**[Heroku](http://heroku.com/)**: This is used to actually host the application (both the frontend and the backend). Our Heroku configuration is set up with a staging and production app for both our staging and production servers (the staging server, with dummy data, is available at [](https://stage.tigertra.de)). Per industry practice, secret information used is stored as environment variables in the platform. Heroku also provides us with managed Postgres databases, of which we have one for staging, and one for production.
 
 **[Cloudflare](http://cloudflare.com)**: We use Cloudflare for speed optimizations and DNS--this allows us to perform over-the-wire compression, asset caching, and content distribution. Cloudflare is set to reset all its caches whenever we deploy a new version of the site to production (see "Building and Deploying").
 
