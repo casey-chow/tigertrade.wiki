@@ -8,7 +8,7 @@ TigerTrade is a delightful and pleasant way to buy from and sell to members of t
 
 **Search Watching**: If the item you're searching for is not found, quickly create an alert to notify you as soon as a matching listing appears.
 
-**Image Upload**: Images are a first-class part of TigerTrade.
+**Image Upload**: Images are a first-class part of TigerTrade. Users can upload up to 10 images, which are displayed elegantly with their listing. This allows fashion items and other highly-visual items to be given appropriate visual, as well as texual description.
 
 # Quick Start
 
