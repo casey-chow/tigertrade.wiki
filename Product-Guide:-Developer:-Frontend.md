@@ -50,4 +50,6 @@ src/containers/Seek.js
 src/containers/Seeks.js
 src/containers/Watches.js
 ```
-`App` also renders `src/components/ComposeOverlay.js` if the user has the Compose window open, and renders Snackbars to give feedback to the user if an async action succeeds. 
+`App` also renders `src/components/ComposeOverlay.js` if the user has the Compose window open, and renders Snackbars to give feedback to the user on the results of asynchronous actions. 
+
+The `Listings`, `Seeks`, and `Watches` containers display query results for listings, buy requests, and watched searches, respectively. The `ListingsList`, `SeeksList`, and `WatchesList` components display lists of `ListingCard`s, `SeekCard`s, and `WatchCard`s, which are components for displaying the information of a single listing, buy request, or saved search. 
