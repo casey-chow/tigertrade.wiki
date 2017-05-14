@@ -104,7 +104,7 @@ stored exceeds a certain threshold, and can restrict photo uploads from there. W
 
 We expose a simple [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) API for our frontend to consume. Importantly, our frontend and backend servers are separate--the frontend server simply sends bundled frontend code, while the backend server simply serves an API. This allows us to use CAS, which is whitelisted for `*.herokuapp.com`, without exposing an ugly Heroku subdomain as our site URL, and simplifies our backend.
 
-This, however, means that we need to enable [cross origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), a technology used to work around the [same origin policy](https://en.wikipedia.org/wiki/Same-origin_policy). The URL for the server and client to communicate with one another are encoded in environment variables in their Heroku configurations, so that the client knows where to sent its requests, and the server knows what client origins to expect.
+This, however, means that we need to enable [cross origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), a technology used to work around the [same origin policy](https://en.wikipedia.org/wiki/Same-origin_policy). The URL for the server and client to communicate with one another are encoded in environment variables in their Heroku configurations, so that the client knows where to send its requests, and the server knows what client origins to expect.
 
 ## Backend Architecture
 
