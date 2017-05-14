@@ -1,6 +1,6 @@
 > The "developer guide" portion should describe the internal structure of your system in intermediate depth, as though for a professional engineer taking over your project. Help them to understand how the system is put together, in an orderly and compact description, without getting mired in lowest-level details. The document should provide a good working description of the system and its implementation, but not a line-by-line walkthrough of the code. This also is the place where you acknowledge the software systems that you used but did not create.
 
-TigerTrade is implemented as a single page application with you standard frontend and backend connection.
+TigerTrade is implemented as a single page application with standard frontend and backend connection.
 
 # Developer Installation
 
