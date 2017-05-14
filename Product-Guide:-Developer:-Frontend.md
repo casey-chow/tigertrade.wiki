@@ -50,3 +50,4 @@ src/containers/Seek.js
 src/containers/Seeks.js
 src/containers/Watches.js
 ```
+`App` also renders `src/components/ComposeOverlay.js` if the user has the Compose window open, and renders Snackbars to give feedback to the user if an async action succeeds. 
