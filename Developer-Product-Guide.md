@@ -56,17 +56,26 @@ make purge                      Uninstalls all dependencies, removes temp files
 
 ## Cloud and Service Architecture
 
-**Heroku**: This is used to actually host the application (both the frontend and the backend). Our Heroku configuration is set up with a staging and production app for both our staging and production servers (the staging server, with dummy data, is available at [https://stage.tigertra.de][]. Per industry practice, secret information used is stored as environment variables in the platform. Heroku also provides us with managed Postgres databases, of which we have one for staging, and one for production.
+We found in practice that one of the most effective ways of reducing code written and app configuration is to smartly employ external hosted services.
 
-**Cloudflare**: We use Cloudflare for speed optimizations and DNS--this allows us to perform over-the-wire compression, asset caching, and content distribution. Cloudflare is set to reset all its caches whenever we deploy a new version of the site to production (see "Building and Deploying").
+**[Heroku](http://heroku.com/)**: This is used to actually host the application (both the frontend and the backend). Our Heroku configuration is set up with a staging and production app for both our staging and production servers (the staging server, with dummy data, is available at [https://stage.tigertra.de][]. Per industry practice, secret information used is stored as environment variables in the platform. Heroku also provides us with managed Postgres databases, of which we have one for staging, and one for production.
 
-**Amazon S3**: Amazon's Simple Storage Service provides a simple way to store user-uploaded images. For security and cost-cutting, we set the service to delete images after a year, which is generally more than enough time for the listing the image is attached to to be sold. Storage is incredibly cheap nowadays, and because of resizing we expect very little cost from this platform.
+**[Cloudflare](http://cloudflare.com)**: We use Cloudflare for speed optimizations and DNS--this allows us to perform over-the-wire compression, asset caching, and content distribution. Cloudflare is set to reset all its caches whenever we deploy a new version of the site to production (see "Building and Deploying").
 
-**Smartlook**: To understand usage, we knew that Google Analytics woud largely be useless for such a small user base, so we instead used Smartlook, which allows us to get a screencast of every user's usage of our site.
+**[Amazon S3](http://aws.amazon.com)**: Amazon's Simple Storage Service provides a simple way to store user-uploaded images. For security and cost-cutting, we set the service to delete images after a year, which is generally more than enough time for the listing the image is attached to to be sold. Storage is incredibly cheap nowadays, and because of resizing we expect very little cost from this platform.
 
-**SendGrid**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
+**[Smartlook](http://smartlook.com)**: To understand usage, we knew that Google Analytics woud largely be useless for such a small user base, so we instead used Smartlook, which allows us to get a screencast of every user's usage of our site.
 
-## Backend
+**[Sentry](sentry.io)**: Sentry is an excellent error handling tool, which is very useful for catching problems in production. We use it to track errors that may occur while running the app.
+
+**[SendGrid](sendgrid.com)**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
+
+## Project Architecture
+
+The overall project is architected with the following folder structure:
+
+
+
 Emails
 Photos
 CRUD
