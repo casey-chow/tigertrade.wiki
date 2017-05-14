@@ -12,4 +12,8 @@ TigerTrade is a delightful and pleasant way to buy from and sell to members of t
 
 # Quick Start
 
-To get to using TigerTrade right away
+Users can simply navigate to [tigertra.de](https://www.tigertra.de/) to start using TigerTrade. Many features will require a login, which can be accessed after clicking the login button and signing in through CAS.
+
+TK IMAGE
+
+
