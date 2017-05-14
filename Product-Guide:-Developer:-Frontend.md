@@ -35,3 +35,7 @@ In the Redux pattern, reducers receive dispatched actions and update the store a
 ### Middleware
 
 Because every state update passes through the reducers, we are able to pass every state update through "middleware" to easily log state updates and handle errors. For example, we were able to write middleware that caught any instance of failure due to the user not being logged in and automatically requested a CAS login. 
+
+## View Hierarchy
+The entry point of our app is `public/index.html`. The `div` with `id="root"` serves as the container into which the `containers/Root.js` is rendered. 
+
