@@ -4,7 +4,7 @@ TigerTrade is implemented as a single page application with standard frontend an
 
 # Developer Installation
 
-We assume that you have installed and configured [Git](https://git-scm.com/), [Go](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.) Then to install, run:
+We assume that you have installed and configured [Git](https://git-scm.com/), [Go 1.8 or later](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.) Then to install, run:
 
 ```sh
 $ go get github.com/casey-chow/tigertrade          # this downloads the code into the correct directory
