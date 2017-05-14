@@ -9,8 +9,8 @@ We assume that you have installed and configured [Go](golang.org) and [NPM](http
 ```sh
 $ go get github.com/casey-chow/tigertrade          # this downloads the code into the correct directory
 $ cd $GOPATH/src/github.com/casey-chow/tigertrade
-$ make dev                                         # this prepares a development environment
-$ make install
+$ make dev                                         # prepare a development environment
+$ make install                                     # install all dependencies
 ```
 
 From here, make sure that you have a proper `.env` file, either by copying and configuring `.env.example` or by adding one given to you. Then, in one terminal, run:
