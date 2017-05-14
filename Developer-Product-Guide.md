@@ -31,26 +31,26 @@ The following commands can be run from the project root, and should prove useful
 **Server**
 
 ```
-make install                    Install all dependencies
-make build                      Builds the server
-make docs                       Starts a server for docs
-make serve                      Runs a hot-reloading server for development
-make test                       Runs the test suite once
-make test-watch                 Runs a pretty testing server for the API code
+make install       Install all dependencies
+make build         Builds the server
+make docs          Starts a server for docs
+make serve         Runs a hot-reloading server for development
+make test          Runs the test suite once
+make test-watch    Runs a pretty testing server for the API code
 ```
 
 **Client**
 ```
-yarn start                      Runs an auto-reloading dev server for the frontend
-yarn build                      Builds and bundles the client code
-yarn test                       Runs the test suite for the client
+yarn start         Runs an auto-reloading dev server for the frontend
+yarn build         Builds and bundles the client code
+yarn test          Runs the test suite for the client
 ```
 
 **Both**
 ```
-make dev                        Creates a development environment
-make clean                      Removes all temporary files
-make purge                      Uninstalls all dependencies, removes temp files
+make dev           Creates a development environment
+make clean         Removes all temporary files
+make purge         Uninstalls all dependencies, removes temp files
 ```
 
 # Architecture
@@ -96,16 +96,16 @@ This, however, means that we need to enable [cross origin resource sharing](http
 The server is architected loosely in the [MVC pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) without the V (since the frontend takes care of the view, so we can just render out the data as JSON). More applicably, every (non-helper) function in the folder represents the handler for a path that is dispatched by the router as necessary.
 
 ```
-database.sql                         a dump of the database schema
-emails.go                            hooks for sending emails
-helpers.go                           exactly what you expect
-listings.go                          CRUD operations and starring for listings
-main.go                              entrypoint, includes initializers and middleware
-photos.go                            http handler for uploading photos
-router.go                            route to controller mappings
-savedsearches.go                     CRUD operations for watched searches
-seeks.go                             CRUD operations for seeks
-users.go                             user login, logout, and login check
+database.sql       a dump of the database schema
+emails.go          hooks for sending emails
+helpers.go         exactly what you expect
+listings.go        CRUD operations and starring for listings
+main.go            entrypoint, includes initializers and middleware
+photos.go          http handler for uploading photos
+router.go          route to controller mappings
+savedsearches.go   CRUD operations for watched searches
+seeks.go           CRUD operations for seeks
+users.go           user login, logout, and login check
 ```
 
 Emails
