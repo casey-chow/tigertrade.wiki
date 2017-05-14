@@ -16,4 +16,19 @@ Users can simply navigate to [tigertra.de](https://www.tigertra.de/) to start us
 
 ![login window](images/login.png)
 
+# Walkthrough
 
+## Listings
+
+The listings view has all listings
+
+- Search Bar
+- Filter Bar
+- Listing Card Actions
+- Creation
+
+## Buy Requests
+
+Same as above.
+
+## Watched Searches
