@@ -71,9 +71,9 @@ We found in practice that one of the most effective ways of reducing code writte
 
 **[SendGrid](sendgrid.com)**: We use SendGrid to send our emails. Each of the emails we send through the site are done using [Transactional Templates](https://sendgrid.com/solutions/transactional-email-templates/) sent through the backend.
 
-## Overall Architecture
+## Repository Architecture
 
-The overall project is architected with the following folder structure:
+The project repository itself is architected with the following folder structure:
 
 ```
 client/src/         client application code
@@ -87,26 +87,17 @@ We found that we are able to keep both client and server in the same repository,
 
 ## Security
 
-We aim for Security by Simplicity--that is, taking simple approaches to
-development that make it as obvious as possible whether we have security
-issues.
+We aim for Security by Simplicity--that is, taking simple approaches to development that make it as obvious as possible whether we have security issues. Here, we detail our defenses against common attacks on web applications.
 
-**Cross-Site Scripting**: Since React doesn't actually parse HTML, our site
-is inherently XSS-resistant as long as everything we do is rendered using
-React (which we believe it is).
+**Cross-Site Scripting**: Our architecture does no server-side HTML rendering, and since React doesn't ever parse the data it receives as HTML, our site is inherently XSS-resistant as long as everything we do is rendered using React (which we believe it is).
 
-**Cross-Site Request Forgery**: We prevent CSRF attacks using the [Origin and
-referrer headers][owasp], which is the simplest valid way to do so with a
-RESTful API.
+**Cross-Site Request Forgery**: We prevent CSRF attacks using the [Origin and referrer headers](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet#Verifying_Same_Origin_with_Standard_Headers), which both easy to implement in a RESTful API and effective against these attacks. This check is implemented as a [middleware](https://github.com/casey-chow/tigertrade/blob/master/server/main.go#L73) in our server and so is taken care of automatically for any request the server receives. Put simply, the middleware checks whether the origin header is valid, then if the referrer header is valid, and rejects the request with a `403 Forbidden` if both are invalid. (It does allow the request if there are no such headers, however. This runs against the OWASP guidelines but is useful for debugging, and at if a user's browser can be hijacked such that it wouldn't send the mandatory Origin and Referer headers, which cannot be modified by Javascript, period, we assume that the user's system is too compromised for _any_ server-side logic to filter out invalid requests without CAPTCHAs or risk analysis.)
 
-[owasp]: https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet#Verifying_Same_Origin_with_Standard_Headers
+**SQL Injection**: We prevent SQL injection by using [prepared statements](https://en.wikipedia.org/wiki/Prepared_statement) in our SQL queries. This is handled automatically by our SQL generation library, Squirrel. At no point do we string concatenate or interpolate SQL off of user-provided values, and so there should be no vulnerability (at least in our code) to SQL injection.
 
-**SQL Injection**: We prevent SQL injection by using [prepared statements][pdo] in
-our SQL.
+**Resource Overload**: This is not an issue for client-side since we don't pay for the client resources and a single client being slow doesn't affect other users. On the server, since Go is an inherently fast language, and Cloudflare offers DoS protection, attempting to perform any abuse of our site to take it down would likely fail. Further, users can only add content once authenticated and their identities on the site are linked with real identities, disincentivizing such attacks. 
 
-[pdo]: https://en.wikipedia.org/wiki/Prepared_statement
-
-**Resource Overload**: Since Go is an inherently fast language, and Cloudflare offers DoS protection, attempting to perform any abuse of our site to take it down would likely fail. Further, users can only add content once authenticated and their identities on the site are linked with real identities, disincentivizing such attacks. Finally, rather than trying to secure the system against abusive use for images, we decided to set up our storage to log who uploads what image and delete images after a year. We have notifications set up if the amount
+Finally, rather than trying to secure the system against abusive use for images, we decided to set up our storage to log who uploads what image and delete images after a year. We have notifications set up if the amount
 stored exceeds a certain threshold, and can restrict photo uploads from there. We also reduce photo usage by resizing and compressing all photos. Additionally, we validate the filetypes of the uploaded images by magic number rather than by extension, and modify the images before storing them, so sending poisoned photos would be very difficult.
 
 ## Frontend-Backend Communication
