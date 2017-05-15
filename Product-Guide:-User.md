@@ -20,12 +20,19 @@ Users can simply navigate to [tigertra.de](https://www.tigertra.de/) to start us
 
 ## Listings
 
-The listings view has all listings
+When a user first visits TigerTrade, they are presented with the listings view. In this view, users will not only be able to search, sort, view, and act on listings presented to them.
 
-- Search Bar
-- Filter Bar
-- Listing Card Actions
-- Creation
+![the listings view, with a card expanded](images/listings.png)
+
+1. **Search Bar**: TigerTrade will intelligently search for any listings in the app that match the user's query.
+2. **Filter Bar**: The filter bar allows the user to further filter their query and modify their view of the listings. We further discuss the filter bar below.
+3. **Listing Photos**: All photos are displayed as a horizontal gallery. Users can click on the photos to view larger versions of the thumbnails.
+4. **Listing Actions**: Any actions the user may wish to take on an action are displayed here. The permalink button is for users who wish to copy a link to the individual listing to share with others.
+5. **Listing Creation**: There are two places where a user can start creating a listing: the Floating Action Button on the bottom right, or the Create Listing menu item on the left. Both open a compose window, as described below.
+
+### Filter Bar
+
+### Compose Window
 
 ## Buy Requests
 
