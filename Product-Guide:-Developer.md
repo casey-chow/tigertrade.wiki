@@ -77,7 +77,7 @@ make purge         Uninstalls all dependencies, removes temp files
 
 # Architecture
 
-## Service Architecture
+## Tools Used
 
 We found in practice that one of the most effective ways of reducing code written and app configuration is to smartly employ external hosted services.
 
