@@ -26,7 +26,7 @@ Components are reusable UI elements, such as a card for displaying a listing's i
 
 ### Actions
 
-In the Redux pattern, all of the application state is maintained in a single store. Any part of the app can call an action creator and dispatch the returned action. The actions contain data for the reducers to use to update the store. Actions are generally used for asynchronous operations (e.g. fetching listings from the backend) or updating parts of the application state that affect many different components. 
+In the [Redux pattern](http://redux.js.org/), all of the application state is maintained in a single store. Any part of the app can call an action creator and dispatch the returned action. The actions contain data for the reducers to use to update the store. Actions are generally used for asynchronous operations (e.g. fetching listings from the backend) or updating parts of the application state that affect many different components. 
 
 ### Reducers
 
@@ -53,3 +53,7 @@ src/containers/Watches.js
 `App` also renders `src/components/ComposeOverlay.js` if the user has the Compose window open, renders Snackbars to give feedback to the user on the results of asynchronous actions, and renders `src/components/FilterBar.js`, which displays search filtering and sorting options when appropriate to the route. 
 
 The `Listings`, `Seeks`, and `Watches` containers display query results for listings, buy requests, and watched searches, respectively. The `ListingsList`, `SeeksList`, and `WatchesList` components display lists of `ListingCard`, `SeekCard`, and `WatchCard`, which are components for displaying the information of a single listing, buy request, or saved search. 
+
+## Managing the Compose View
+
+
