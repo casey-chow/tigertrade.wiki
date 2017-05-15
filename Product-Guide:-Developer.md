@@ -12,6 +12,18 @@ Notes:
 * Make sure you have set the environment variable `$GOPATH` to a reasonable value. We recommend
 `export GOPATH=~/go`
 
+* The following commands worked to set up on a fresh install of Ubuntu 14.04:
+```sh
+sudo apt install git npm curl
+sudo apt-add-repository ppa:longsleep/golang-backports
+curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt update
+sudo apt install yarn golang-go nodejs
+export GOPATH=~/go
+```
+
 Then to install, run:
 
 ```sh
@@ -19,6 +31,7 @@ $ go get github.com/casey-chow/tigertrade          # this downloads the code int
 $ cd $GOPATH/src/github.com/casey-chow/tigertrade
 $ make dev                                         # prepare a development environment
 $ make install                                     # install all dependencies
+$ cp .env.example .env; nano .env                  # set up environment for running server
 ```
 
 From here, make sure that you have a proper `.env` file, either by copying and configuring `.env.example` or by adding one given to you. Then, in one terminal, run:
