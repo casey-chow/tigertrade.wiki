@@ -9,7 +9,7 @@ We assume that you have installed and configured [Git](https://git-scm.com/), [G
 Notes:
 
 * If you are running an Ubuntu-derived OS that uses 1.6 or older, you can install go 1.8 by following the instructions [here.](https://github.com/golang/go/wiki/Ubuntu)
-* Make sure you have set the environment variable $GOPATH to a reasonable value. We recommend
+* Make sure you have set the environment variable `$GOPATH` to a reasonable value. We recommend
 `export GOPATH=~/go`
 
 Then to install, run:
