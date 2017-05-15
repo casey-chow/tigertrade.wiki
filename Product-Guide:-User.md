@@ -32,6 +32,21 @@ When a user first visits TigerTrade, they are presented with the listings view. 
 
 ### Filter Bar
 
+![the expanded filter bar](images/filters.png)
+
+In the expanded view of the filter bar, users can further parametrize their queries, setting whether to:
+- Show only favorited posts 
+- Bounds on creation dates for displayed posts
+- Minimum and maximum prices
+- Include already-sold listings in results
+Users can additionally sort the results by:
+- Most Recently Created
+- Oldest
+- Cheapest
+- Most Expensive
+- Soonest Expiration
+- Furthest Expiration
+
 ### Compose Window
 
 ## Buy Requests
