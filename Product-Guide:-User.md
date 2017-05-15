@@ -20,7 +20,7 @@ Users can simply navigate to [tigertra.de](https://www.tigertra.de/) to start us
 
 ## Listings
 
-When a user first visits TigerTrade, they are presented with the listings view. In this view, users will not only be able to search, sort, view, and act on listings presented to them.
+When a user first visits TigerTrade, they are presented with the listings view. In this view, users will be able to search, sort, view, and act on listings presented to them.
 
 ![the listings view, with a card expanded](images/listings.png)
 
