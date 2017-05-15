@@ -66,3 +66,5 @@ It is useful to note that, while the user-facing name is Buy Requests, while dev
 - `mode :: string` - either "listings" or "seeks"; indicates the kind of post being composed
 - `listing :: object` - the current listing being composed (`undefined` if composing a buy request)
 - `seek :: object` - the current seek being composed (`undefined` if composing a listing)
+
+The root view of the Compose workflow is in `src/components/ComposeOverlay.js`. Depending on `composeState`, the overlay renders either a `ComposeForm` (for composing listings) or a `SeekComposeForm` (for composing buy requests). 
