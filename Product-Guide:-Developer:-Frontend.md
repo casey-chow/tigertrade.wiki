@@ -56,7 +56,7 @@ The `Listings`, `Seeks`, and `Watches` containers display query results for list
 
 It is useful to note that, while the user-facing name is Buy Requests, while developing the application we referred to buy requests as Seeks. 
 
-## Managing the Compose View
+### The Compose View
 
 `src/reducers/index.js` contains a `composeState` reducer. 
 
