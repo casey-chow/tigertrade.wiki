@@ -54,6 +54,13 @@ src/containers/Watches.js
 
 The `Listings`, `Seeks`, and `Watches` containers display query results for listings, buy requests, and watched searches, respectively. The `ListingsList`, `SeeksList`, and `WatchesList` components display lists of `ListingCard`, `SeekCard`, and `WatchCard`, which are components for displaying the information of a single listing, buy request, or saved search. 
 
+It is useful to note that, while the user-facing name is Buy Requests, while developing the application we referred to buy requests as Seeks. 
+
 ## Managing the Compose View
 
-
+`src/reducers/index.js` contains a `composeState` reducer. `composeState` contains the following fields: 
+`show :: bool` - whether the Compose overlay is currently visible
+`isEdit :: bool` - whether the Compose overlay is open for editing a post rather than composing a new one
+`mode :: string` - either "listings" or "seeks"; indicates the kind of post being composed
+`listing :: object` - the current listing being composed (`undefined` if composing a buy request)
+`seek :: object` - the current seek being composed (`undefined` if composing a listing)
