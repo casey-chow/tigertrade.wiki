@@ -58,9 +58,16 @@ It is useful to note that, while the user-facing name is Buy Requests, while dev
 
 ## Managing the Compose View
 
-`src/reducers/index.js` contains a `composeState` reducer. `composeState` contains the following fields: 
+`src/reducers/index.js` contains a `composeState` reducer. 
+
+`composeState` contains the following fields: 
+
 `show :: bool` - whether the Compose overlay is currently visible
+
 `isEdit :: bool` - whether the Compose overlay is open for editing a post rather than composing a new one
+
 `mode :: string` - either "listings" or "seeks"; indicates the kind of post being composed
+
 `listing :: object` - the current listing being composed (`undefined` if composing a buy request)
+
 `seek :: object` - the current seek being composed (`undefined` if composing a listing)
