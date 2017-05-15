@@ -77,9 +77,7 @@ The parameters are then dispatched in a `LOAD_LISTINGS_REQUEST` or `LOAD_SEEKS_R
 
 Then, this query is converted to a string by the `query-string` [library](https://github.com/sindresorhus/query-string) and passed to the backend by the `loadListings` or `loadSeeks` action. The backend returns an appropriate array of posts to display, and these overwrite the `listings` and `seeks` state.
 
-Our application supports storing and retrieving the current query in the URL. Users can bookmark a link to the site and reopen that link to find the appropriate search results for their query. The 
-
-To preserve the state in the URL, the initial value of the `currentQuery` global state is loaded by `parseQuery`, and a `writeHistory` helper method is called after query-altering actions are dispatched. The former takes the value of the location bar and parses this into the a JavaScript object which is then used to initialize the `currentQuery` global state, parsing strings appropriately. The latter removes default values from the `currentQuery` so that 
+Our application supports storing and retrieving the current query in the URL. Users can bookmark a link to the site and reopen that link to find the appropriate search results for their query. The `parseQuery` helper function parses the current URL route into a JavaScript object that is used to initialize the `currentQuery` in the store, parsing strings appropriately. Whenever the query is modified, the `writeHistory` helper method is used to update the route to reflect the current query. 
 
 To introduce a new query parameter on the frontend, one must:
 
