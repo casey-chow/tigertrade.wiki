@@ -48,13 +48,21 @@ Users can additionally sort the results by:
 - Soonest Expiration
 - Furthest Expiration
 
+### My Listings
+
+Users receive slightly different information and options when viewing their own posts.
+
+![my listings view](images/my-listings.png)
+
+1. **My Listings vs Recent Listings**: The navigation menu allows for users to choose between viewing only their own posts or viewing all users' posts. 
+
+2. **Actions**: Instead of having the option to Contact Seller, users can Edit, Delete, or Mark as Sold their own listings. 
+
 ### Compose Window
 
 ![the compose window for listings](images/compose-simple.png)
 
 The Compose window allows the user to compose a new post or edit an existing one. The expiration date is automatically set to be one year from the current date, but the user can change that. The Compose window can be closed by clicking the "X" or minimized by clicking the top bar of the overlay. 
-
-1. **Title:** 
 
 ## Buy Requests
 
