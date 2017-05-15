@@ -71,3 +71,7 @@ This view allows users to create and interact with requests to buy items. For ex
 This portion functions very similarly to the listings workflow, so we will omit a more detailed walkthrough. 
 
 ## Watched Searches
+
+![watched searches view](images/watches.png)
+
+When users click "Watch this Search" while searching for listings, the search is saved in Watched Searches. From this view, users can view the currently-active listings that match their search, stop watching the searches, and toggle whether they wish to receive email notifications on new matches for a given watched search. 
