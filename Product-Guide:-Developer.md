@@ -1,18 +1,13 @@
 > The "developer guide" portion should describe the internal structure of your system in intermediate depth, as though for a professional engineer taking over your project. Help them to understand how the system is put together, in an orderly and compact description, without getting mired in lowest-level details. The document should provide a good working description of the system and its implementation, but not a line-by-line walkthrough of the code. This also is the place where you acknowledge the software systems that you used but did not create.
 
-TigerTrade is implemented as a single page application with standard frontend and backend connection.
+TigerTrade is implemented as a single page application with standard frontend and backend connection over a RESTful API.
 
 # Developer Installation
 
-We assume that you have installed and configured [Git](https://git-scm.com/), [Go 1.8 or later](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.)
+We assume that you have installed and configured [Git](https://git-scm.com/), [Go 1.8 or later](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (If you are running an Ubuntu-derived OS that uses Go 1.6 or older, you can install Go 1.8 by following the instructions [on the Ubuntu wiki](https://github.com/golang/go/wiki/Ubuntu).) Additionally, make sure you have set the environment variable `$GOPATH` to a reasonable value. We recommend `export GOPATH=~/go`. We make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.
 
-Notes:
+The following commands worked to set up on a fresh install of Ubuntu 14.04:
 
-* If you are running an Ubuntu-derived OS that uses 1.6 or older, you can install go 1.8 by following the instructions [here.](https://github.com/golang/go/wiki/Ubuntu)
-* Make sure you have set the environment variable `$GOPATH` to a reasonable value. We recommend
-`export GOPATH=~/go`
-
-* The following commands worked to set up on a fresh install of Ubuntu 14.04:
 ```sh
 sudo apt install git npm curl
 sudo apt-add-repository ppa:longsleep/golang-backports
@@ -26,7 +21,6 @@ source ~/.bashrc
 ```
 
 Then to install, run:
-
 ```sh
 $ go get github.com/casey-chow/tigertrade          # this downloads the code into the correct directory
 $ cd $GOPATH/src/github.com/casey-chow/tigertrade
