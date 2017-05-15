@@ -4,7 +4,13 @@ TigerTrade is implemented as a single page application with standard frontend an
 
 # Developer Installation
 
-We assume that you have installed and configured [Git](https://git-scm.com/), [Go 1.8 or later](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.) Note: If you are running an Ubuntu-derived OS that uses 1.6 or older, you can install go 1.8 by following the instructions [here.](https://github.com/golang/go/wiki/Ubuntu)
+We assume that you have installed and configured [Git](https://git-scm.com/), [Go 1.8 or later](https://www.golang.org), and [Yarn](https://yarnpkg.com), and have access to our repository. (Further, we make no guarantees about operating systems besides macOS and Linux, as our team exclusively used those operating systems.)
+
+Notes:
+
+* If you are running an Ubuntu-derived OS that uses 1.6 or older, you can install go 1.8 by following the instructions [here.](https://github.com/golang/go/wiki/Ubuntu)
+* Make sure you have set the environment variable $GOPATH to a reasonable value. We recommended
+`export GOPATH=~/go`
 
 Then to install, run:
 
