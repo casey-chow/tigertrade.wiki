@@ -39,6 +39,7 @@ In the expanded view of the filter bar, users can further parametrize their quer
 - Bounds on creation dates for displayed posts
 - Minimum and maximum prices
 - Include already-sold listings in results
+
 Users can additionally sort the results by:
 - Most Recently Created
 - Oldest
