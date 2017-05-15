@@ -68,16 +68,6 @@ The Compose window allows the user to compose a new post or edit an existing one
 
 This view allows users to create and interact with requests to buy items. For example, if a user cannot find any bicycles in the system, they can create a buy request for bicycles and have sellers contact them. Users can also automatically "watch" their buy request, which creates a watched search from the title of their buy request.
 
-This portion functions very similarly to the listings page, so we will be more brief in discussing the functionality below where the two sections behave the same.
-
-TK IMAGE
-
-1. **Search Bar**: Like with listings, users can search for buy requests that match the user's query.
-2. **Filter Bar**: The filter bar here allows for users to expand the buy request cards and filter to see their favorites and completed buy requests. Unlike with listings, more granular filtering is not provided since we do not want to encourage users to be overly specific in their buy requests, in the hope of finding things close to what they were looking for.
-3. **Buy Request Actions**: Like with above, any actions the user may wish to take on the buy request are displayed here.
-4. **Buy Request Creation**: Like above, users can create buy requests by using the Floating Action Button or the menu option.
-
-### Compose Window
-
+This portion functions very similarly to the listings workflow, so we will omit a more detailed walkthrough. 
 
 ## Watched Searches
