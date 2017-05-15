@@ -12,8 +12,19 @@
 
 # Choices and Surprises
 
+# What we accomplished
+TO DO:
+* Better UI:
+** Ability to browse items visually and fluidly
+** Image integration on the same page as listings
+* Low-friction contact:
+** Users are notified via an email about potential interest in their items, which can be sent via one click and can include an optional message.
+*
+
 # What we would change
-given more time?
-if we were to start over?
+
+## Given more time
+
+## If we were to start over
 
 # Advice to future students
